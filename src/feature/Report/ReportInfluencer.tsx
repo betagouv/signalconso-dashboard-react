@@ -7,12 +7,18 @@ import questionMarkLogo from './ReportCompany/questionmark.svg'
 import snapchatLogo from './ReportCompany/snapchat.svg'
 import tiktokLogo from './ReportCompany/tiktok.svg'
 import twitchLogo from './ReportCompany/twitch.svg'
-import twitterLogo from './ReportCompany/twitter.svg'
+import xLogo from './ReportCompany/x.svg'
 import youtubeLogo from './ReportCompany/youtube.svg'
 
 interface Props {
   influencer: Influencer
 }
+
+// La valeur enregistrée en base reste « Twitter » (migration éventuelle plus tard) :
+// seul l'affichage évoque désormais X.
+const socialNetworkLabel = (socialNetwork?: string) =>
+  socialNetwork === 'Twitter' ? 'X' : socialNetwork
+
 export const ReportInfluencer = ({ influencer }: Props) => {
   const socialNetworkIcon = (socialNetwork?: string) => {
     switch (socialNetwork) {
@@ -25,7 +31,7 @@ export const ReportInfluencer = ({ influencer }: Props) => {
       case 'TikTok':
         return tiktokLogo
       case 'Twitter':
-        return twitterLogo
+        return xLogo
       case 'LinkedIn':
         return linkedinLogo
       case 'Snapchat':
@@ -42,9 +48,11 @@ export const ReportInfluencer = ({ influencer }: Props) => {
         <img
           className="h-[20px] w-[20]px"
           src={socialNetworkIcon(influencer.socialNetwork)}
-          alt={influencer.socialNetwork}
+          alt={socialNetworkLabel(influencer.socialNetwork)}
         />
-        {influencer.socialNetwork && <span>{influencer.socialNetwork}</span>}
+        {influencer.socialNetwork && (
+          <span>{socialNetworkLabel(influencer.socialNetwork)}</span>
+        )}
         {influencer.otherSocialNetwork && (
           <span>{influencer.otherSocialNetwork}</span>
         )}
